@@ -13,16 +13,25 @@ def h(n):
     return (0.5)**n * u(n) - (0.5)**(n-3) * u(n-3)
 
 def x(n):
-    x_vals = np.zeros(len(n))
+    x_vals = np.zeros(len(n),d_type=float)
     x_vals[n == 0] = 2
+    
     x_vals[n == 1] = 1
     x_vals[n == 3] = -1
     x_vals[n == -2] = 1
     return x_vals
 
+
 x_vals = x(n)
 h_vals = h(n)
-y = np.convolve(x_vals, h_vals, mode='full')
+# manual convolution using loops
+nx = len(x_vals)
+nh = len(h_vals)
+y = np.zeros(nx + nh - 1)
+
+for i in range(nx):
+    for j in range(nh):
+        y[i + j] += x_vals[i] * h_vals[j]
 
 # new index range for convolution output
 ny = np.arange(n[0] + n[0], n[-1] + n[-1] + 1)
